@@ -72,6 +72,7 @@ The dashboard and panic button have one-click wrappers:
 - `blind_approve.py` — modal Approve/Deny approval dialog
 - `blind_gui.py` — Blindtool dashboard GUI (metadata only)
 - `blind_hotkeys.py` — global hotkey listener (`Ctrl+Alt+B` / `V` / `P`)
+- `blind_mcp.py` — MCP stdio server (`blindtool-core`) wrapper around `blind.py`
 - `uia_ops.ps1` — UI Automation bridge (read, element metadata, selection,
   element-at-point guard, window list text)
 - `requirements.txt` — optional PDF dependency
@@ -273,6 +274,36 @@ blind.cmd locate 0xWINDOW --role combobox --label "BCC"
 blind.cmd locate 0xWINDOW --role textbox           # subject + body rects, value_length only
 blind.cmd locate 0xWINDOW --label "^Send"
 ```
+
+## MCP server (`blindtool-core`)
+
+`blind_mcp.py` is a stdio MCP server that wraps `blind.py`. It returns the same
+metadata-only JSON replies: counts, lengths, hashes and flags. Raw private text
+is never returned.
+
+Register it in an MCP client config (for example `~/.agents/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "blindtool-core": {
+      "command": "python",
+      "args": ["C:\\path\\to\\blindtool\\blind_mcp.py"]
+    }
+  }
+}
+```
+
+It needs only the Python standard library and starts `blind.py` with the same
+Python interpreter. The client must approve the server before it starts.
+
+Tools (18): `windows`, `read_file`, `read_window`, `stats`, `compare`, `slots`,
+`prune`, `snapshot`, `snapshots`, `clip_read`, `clip_verify`, `clip_restore`,
+`guard_set`, `guard_check`, `guard_clear`, `paste`, `restore`, `audit`.
+
+`paste` and `restore` open the Blindtool approval dialog. They wait up to
+`timeout` seconds (default 600) for the user click. A timeout returns
+`approved: false` with error `denied_or_timeout`.
 
 ## Rules for the assistant
 
