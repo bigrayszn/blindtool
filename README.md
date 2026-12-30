@@ -209,8 +209,10 @@ metadata-only record to `audit.log`.
 ### Approval gate (only the user can approve)
 - `request-approval "MESSAGE" [--timeout S]` — opens a topmost modal dialog
   (`APPROVAL REQUIRED - blind tool`) with **Approve** / **Deny** (Deny is
-  default; Esc/close/timeout denies). Returns `{approved, request_id}`.
-  Only an Approve click writes a one-time approval record.
+  default; Esc/close/timeout denies). The default timeout is 600 seconds
+  (10 minutes), so unattended work can wait for a click. Returns
+  `{approved, request_id}`. Only an Approve click writes a one-time approval
+  record.
 - Destructive commands accept `--approval ID` (one-time, expires after 5 min,
   consumed on use) or `--approve "MESSAGE"` (shows the dialog inline and
   proceeds only if the user clicks Approve). Available on `paste`, `key`,

@@ -8,7 +8,7 @@ import tkinter as tk
 
 p = argparse.ArgumentParser()
 p.add_argument('--message', default='Approve this action?')
-p.add_argument('--timeout', type=float, default=60.0)
+p.add_argument('--timeout', type=float, default=600.0)
 p.add_argument('--request-id', default='')
 a = p.parse_args()
 

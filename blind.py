@@ -2341,7 +2341,7 @@ def build_parser():
     def add_approval(s):
         s.add_argument('--approval', help='approved request id from request-approval')
         s.add_argument('--approve', metavar='MESSAGE', help='show user approval dialog for MESSAGE before acting')
-        s.add_argument('--approve-timeout', type=float, default=60)
+        s.add_argument('--approve-timeout', type=float, default=600)
 
     s = sub.add_parser('windows', help='list visible windows (titles only)')
     s.add_argument('--title', help='regex filter on title')
@@ -2626,7 +2626,7 @@ def build_parser():
 
     s = sub.add_parser('request-approval', help='show a modal Approve/Deny dialog to the user; returns request_id')
     s.add_argument('message')
-    s.add_argument('--timeout', type=float, default=60)
+    s.add_argument('--timeout', type=float, default=600)
     s.set_defaults(func=cmd_request_approval)
 
     s = sub.add_parser('show', help='safe preview popup: show slot content on screen to the user only (never printed)')
