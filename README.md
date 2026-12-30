@@ -90,6 +90,11 @@ Runtime folders and logs are created on first use and are ignored by git.
 Run `python blind.py <command> --help` for details. Every command appends a
 metadata-only record to `audit.log`.
 
+### MCP server
+- `python blind_mcp.py` — start the `blindtool-core` stdio MCP server (18 tools,
+  same commands as below with metadata-only replies). See
+  [MCP server](#mcp-server-blindtool-core) for setup.
+
 ### Inspect (read-only)
 - `windows [--title REGEX]` — list visible windows (title/handle/pid).
 - `focused` — describe focused UIA control (names redacted).
